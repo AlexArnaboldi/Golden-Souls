@@ -547,9 +547,9 @@ void AGAMECharacter::ParryEnd()
 
 void AGAMECharacter::PlayParryEffects()
 {
-	if (ParryEmitter) UGameplayStatics::SpawnEmitterAtLocation(GetWorld(), HitEmitter, GetActorLocation());
-	if (ParryNiagaraEmitter) UNiagaraFunctionLibrary::SpawnSystemAtLocation(GetWorld(), HitNiagaraEmitter, GetActorLocation());
-	if (ParrySound) UGameplayStatics::PlaySoundAtLocation(GetWorld(), HitSound, GetActorLocation());
+	if (ParryEmitter) UGameplayStatics::SpawnEmitterAtLocation(GetWorld(), ParryEmitter, GetActorLocation());
+	if (ParryNiagaraEmitter) UNiagaraFunctionLibrary::SpawnSystemAtLocation(GetWorld(), ParryNiagaraEmitter, GetActorLocation());
+	if (ParrySound) UGameplayStatics::PlaySoundAtLocation(GetWorld(), ParrySound, GetActorLocation());
 	
 }
 
