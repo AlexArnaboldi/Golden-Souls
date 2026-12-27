@@ -71,7 +71,7 @@ void AEnemy::BeginPlay()
 	{
 		UE_LOG(LogTemp, Error, TEXT("AttributeComponent is invalid"));
 	}
-	else (AttributesComponent->GetWalkSpeed() == 0.f || AttributesComponent->GetRunSpeed() == 0.f)
+	else if(AttributesComponent->GetWalkSpeed() == 0.f || AttributesComponent->GetRunSpeed() == 0.f)
 	{
 		UE_LOG(LogTemp, Error, TEXT("WalkSpeed / RunSpeeg in %s is / are '0'"), *GetName());
 	}
