@@ -442,17 +442,18 @@ void AEnemy::ClearPatrolTimer()
 
 AActor* AEnemy::ChoosePatrolTarget()
 {
-	if (PatrolTargets.Num() == 0) { return nullptr; }
-
-	AActor* LastPatrolTarget = PatrolTarget.Get();
-	
-	const int32 RandomSection = FMath::RandRange(0, (PatrolTargets.Num() - 1));
-	PatrolTarget = PatrolTargets[RandomSection];
-	
-	while (PatrolTarget == LastPatrolTarget)
+	TArray<AActor*> Candidates;
+	for (const TWeakObjectPtr<AActor>& Target : PatrolTargets)
 	{
-		const int32 Section = FMath::RandRange(0, (PatrolTargets.Num() - 1));
-		PatrolTarget = PatrolTargets[Section];
+		if (Target.IsValid() && Target != PatrolTarget)
+		{
+			Candidates.Add(Target.Get());
+		}
+	}
+
+	if (Candidates.Num() > 0)
+	{
+		PatrolTarget = Candidates[FMath::RandRange(0, Candidates.Num() - 1)];
 	}
 
 	return PatrolTarget.Get();
