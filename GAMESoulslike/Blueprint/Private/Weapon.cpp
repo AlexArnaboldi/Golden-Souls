@@ -41,7 +41,7 @@ void AWeapon::BeginPlay()
 		BoxWeapon->OnComponentBeginOverlap.AddDynamic(this, &AWeapon::AWeapon::OnBoxBeginOverlap);
 	}
 
-	if (!NiagaraEffect) NiagaraEffect->Deactivate();
+	if (NiagaraEffect) NiagaraEffect->Deactivate();
 
 	StartRotation = GetActorRotation();
 	CalculateDistanceFromFloor();
